@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业动态 - 航职新翼CareerWings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a.active {
+            color: #39b6e8;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #39b6e8;
+            transform: scale(1.05);
+        }
+
+        .nav-links a:hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #39b6e8;
+            bottom: -5px;
+            left: 0;
+        }
+
+        .user-actions a {
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .user-actions a:hover {
+            color: #39b6e8;
+            transform: scale(1.05);
+        }
+
+        .main-content {
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: #39b6e8;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: #999;
+            font-size: 16px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .news-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .news-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-date {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .news-excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #39b6e8;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: #2a9dc0;
+        }
+
+        .banner {
+            background-color: #e5e9f0;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+            background-image: linear-gradient(to right, #e5e9f0, #f0f0f0);
+        }
+
+        .banner h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .banner p {
+            color: #666;
+            margin-bottom: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-banner {
+            background-color: #39b6e8;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-banner:hover {
+            background-color: #2a9dc0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(57, 182, 232, 0.3);
+        }
+
+        footer {
+            background-color: #f0f0f0;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="logo.png" alt="Logo">
+                    <span><a href="主页.html">航职新翼</a></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="规划指导.html">规划指导</a></li>
+                    <li><a href="行业动态2.html" class="active">行业动态</a></li>
+                    <li><a href="招聘信息.html">招聘信息</a></li>
+                    <li><a href="学习资源.html">学习资源</a></li>
+                    <li><a href="互动专区.html">互动专区</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="登录.html">登录</a>
+                    <a href="注册.html">注册</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="section-title">
+                <h2>行业动态</h2>
+                <p>最新民航行业资讯与动态</p>
+            </div>
+
+            <div class="banner">
+                <h2>掌握行业脉搏，引领职业发展</h2>
+                <p>实时了解民航行业最新动态，把握职业发展机会，助力您的航空职业规划。</p>
+                <a href="https://mp.weixin.qq.com/s/Eb34n96jGMig3ynk5RtF_w" class="btn-banner">订阅行业资讯</a>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/W020260121379781284047.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年1月6日</div>
+                        <h3 class="news-title">2026年全国民航工作会议在京召开</h3>
+                        <p class="news-excerpt">1月6日，2026年全国民航工作会议在京召开。会议以习近平新时代中国特色社会主义思想为指导，全面贯彻落实党的二十大和二十届历次全会精神，认真落实中央经济工作会议部署，落实全国交通运输工作会议要求，系统回顾民航2025年及“十四五”工作，统筹谋划“十五五”工作思路，研究部署2026年主要任务。</p>
+                        <a href="https://www.caac.gov.cn/XWZX/GDTPXW/202601/t20260121_229813.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/26040801051876.jpg');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年4月8日</div>
+                        <h3 class="news-title">东航6月18日起新开上海—苏黎世直飞航线</h3>
+                        <p class="news-excerpt">6月18日起，东方航空将正式开通上海浦东—苏黎世直飞航线。这是继去年成功开通上海—日内瓦航线后，东航在瑞士开辟的第二条航线。随着日内瓦与苏黎世两大核心城市实现“双点联动”，东航在中欧之间的空中通道布局进一步完善，为两国经贸合作、文化交流与旅游往来提供更便捷的“空中桥梁”。</p>
+                        <a href="https://www.caac.gov.cn/XWZX/GDTPXW/202505/t20250529_227625.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/52ef183e8d8ef7e70245dd92920b025a.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年2月4日</div>
+                        <h3 class="news-title">宋志勇：开启民航高水平安全高质量发展新局面</h3>
+                        <p class="news-excerpt">会习近平总书记指出，民航业是重要的战略产业，要始终坚持安全第一，严格行业管理，强化科技支撑，着力提升运输质量和国际竞争力，更好服务国家发展战略，更好满足广大人民群众需求。</p>
+                        <a href="http://www.caacnews.com.cn/special/2025zhuanti/2025xxgcmyhkf/2025xxgcmyhkflm1/202602/t20260204_1393125.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/W020260330623958820861_ORIGIN.jpg');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年3月30日</div>
+                        <h3 class="news-title">习近平在参加首都义务植树活动时强调：为山川大地增添锦绣 让中国式现代化底色更加亮丽</h3>
+                        <p class="news-excerpt">新华社北京3月30日电 中共中央总书记、国家主席、中央军委主席习近平30日上午在参加首都义务植树活动时强调，良好生态人人共享，也需要合力共建。要组织动员全社会广泛参与植树造林，为山川大地增添锦绣，让中国式现代化的底色更加亮丽。</p>
+                        <a href="https://www.gov.cn/yaowen/liebiao/202603/content_7064189.htm" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/W020250529515822399533.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2025年5月22日</div>
+                        <h3 class="news-title">民航青年现场展示交流活动成功举办</h3>
+                        <p class="news-excerpt">会5月20日，全国民航团委在京举办“春夏秋冬·风雨彩虹——青春为中国式现代化挺膺担当”民航青年现场展示交流活动。民航局党组书记、局长宋志勇出席活动，为获得“中国青年五四奖章集体”和“新时代青年先锋”荣誉称号的先进集体和个人颁奖，并对民航青年寄语。</p>
+                        <a href="https://www.caac.gov.cn/XWZX/GDTPXW/202505/t20250529_227625.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/W020250527345518483933.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2025年5月26日</div>
+                        <h3 class="news-title">第三届民航科教创新成果展在京开幕</h3>
+                        <p class="news-excerpt">5月26日，以“创新领航　智连世界”为主题的第三届民航科教创新成果展（以下简称“科创展”）在北京国家会议中心开幕。民航局副局长韩钧出席开幕式并参观展览。他表示，希望各单位深入贯彻落实党的二十大和二十届二中、三中全会精神等。</p>
+                        <a href="http://www.caac.gov.cn/XWZX/GDTPXW/202505/t20250527_227567.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>智能化发展趋势</h2>
+                <p>民航数字化、智能化技术创新与应用</p>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/208d42894ee47522a4e2009827386645.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年4月1日</div>
+                        <h3 class="news-title">国际民航组织修订国际标准－对相关附件和技术细则的修订</h3>
+                        <p class="news-excerpt">2026年3月25日及3月27日，国际民航组织第237届理事会第3和4次会议审议采纳了多项附件的修订，并基于危险物品专家组第30次会议（DGP/30）的报告，批准了对《危险物品安全航空运输技术细则》（Doc 9284）的修订</p>
+                        <a href="https://www.caac.gov.cn/XWZX/GJZX/202604/t20260401_230400.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/522c44cb04a40a968be4a110e4ecb36c.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年4月8日</div>
+                        <h3 class="news-title">2026年夏秋航季新疆航空市场展新颜</h3>
+                        <p class="news-excerpt">2026年夏秋航季自3月29日正式开始，新航季新疆航空市场展新颜，国际国内航班涌现新动态，航线网络结构持续优化。根据航班计划，共计35家国内航司在新疆航空市场运营，各航司计划运营涉疆国内定期客运航线434条，安排航班计划7514班次/周，同比分别增加2.4%和8.3%；国内定期货运航线2条，安排航班计划24班次/周。</p>
+                        <a href="#" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/2eb43488b7a3b6e60150beead900313b.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年3月29日</div>
+                        <h3 class="news-title">全国民航今日起执行夏秋航季航班计划</h3>
+                        <p class="news-excerpt">A今日起全国民航开始执行2026年夏秋航季航班计划。新航季国内航线网络结构持续优化，干支衔接更加紧密；国际航班实现“网络拓展、密度提升、市场拓宽”三重突破，航班量比去年同期增长1.8%。</p>
+                        <a href="#" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>低空经济新业态</h2>
+                <p>低空飞行、无人机物流、空中出行创新业态</p>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/47884b6bd7504353f1ae073a8f6b8e3c.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2025年7月4日</div>
+                        <h3 class="news-title">民航局成立通用航空和低空经济工作领导小组</h3>
+                        <p class="news-excerpt">为贯彻落实党中央、国务院决策部署，加强对通用航空、无人驾驶航空、低空经济等相关工作的组织领导和协调统筹，民航局于近日优化调整了民航局通用航空工作领导小组、民用无人驾驶航空器管理领导小组和民航局促进低空经济发展工作领导小组，成立了通用航空和低空经济工作领导小组。</p>
+                        <a href="https://www.caac.gov.cn/XWZX/GJZX/202604/t20260401_230400.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/9e1da878d2e44cff8d9b782915c291a9.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年3月6日</div>
+                        <h3 class="news-title">关于民用无人驾驶航空器系统网络式运行识别有关事项的公告</h3>
+                        <p class="news-excerpt">根据《无人驾驶航空器飞行管理暂行条例》《民用无人驾驶 航空器运行安全管理规则》《民用无人驾驶航空器系统运行识别 规范》（GB46750-2025）有关要求，现将民用无人驾驶航空器 系统网络式运行识别要求和相关事项公告如下。</p>
+                        <a href="https://www.caac.gov.cn/XXGK/XXGK/TZTG/202603/t20260306_230233.html" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('picture/4ab9c6b156e98425f9c8dba7f106d3eb.png');"></div>
+                    <div class="news-content">
+                        <div class="news-date">2026年2月2日</div>
+                        <h3 class="news-title">十部门发文推动低空经济标准体系建设</h3>
+                        <p class="news-excerpt">新华社北京2月2日电 记者2日从市场监管总局获悉，近日市场监管总局会同中央空管办、国家发展改革委等十部门联合发布《低空经济标准体系建设指南（2025年版）》。</p>
+                        <a href="https://www.gov.cn/lianbo/202602/content_7056842.htm" class="read-more">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>中国民航大学创新创业训练项目 《航空职业——基于民航产业链的岗位职业规划平台构建》</p>
+    </footer>
+</body>
+</html>

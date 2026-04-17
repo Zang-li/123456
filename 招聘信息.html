@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招聘信息 - 航职新翼CareerWings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a.active {
+            color: #39b6e8;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #39b6e8;
+            transform: scale(1.05);
+        }
+
+        .nav-links a:hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #39b6e8;
+            bottom: -5px;
+            left: 0;
+        }
+
+        .user-actions a {
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .user-actions a:hover {
+            color: #39b6e8;
+            transform: scale(1.05);
+        }
+
+        .main-content {
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: #39b6e8;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: #999;
+            font-size: 16px;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .job-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .job-header {
+            padding: 20px;
+            background-color: #39b6e8;
+            color: #fff;
+        }
+
+        .job-title {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .job-company {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .job-details {
+            padding: 20px;
+        }
+
+        .job-meta {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .job-meta-item {
+            margin-right: 20px;
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+
+        .job-meta-item i {
+            margin-right: 5px;
+            color: #39b6e8;
+        }
+
+        .job-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .job-tag {
+            background-color: #e5e9f0;
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .job-apply {
+            text-align: center;
+        }
+
+        .apply-btn {
+            background-color: #39b6e8;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            background-color: #2a9dc0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(57, 182, 232, 0.3);
+        }
+
+        .banner {
+            background-color: #e5e9f0;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+            background-image: linear-gradient(to right, #e5e9f0, #f0f0f0);
+        }
+
+        .banner h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .banner p {
+            color: #666;
+            margin-bottom: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-banner {
+            background-color: #39b6e8;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-banner:hover {
+            background-color: #2a9dc0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(57, 182, 232, 0.3);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            border-radius: 50%;
+            background-color: #fff;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pagination-item:hover, .pagination-item.active {
+            background-color: #39b6e8;
+            color: #fff;
+        }
+
+        footer {
+            background-color: #f0f0f0;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="logo.png" alt="Logo">
+                    <span><a href="主页.html">航职新翼</a></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="规划指导.html">规划指导</a></li>
+                    <li><a href="行业动态2.html">行业动态</a></li>
+                    <li><a href="招聘信息.html" class="active">招聘信息</a></li>
+                    <li><a href="学习资源.html">学习资源</a></li>
+                    <li><a href="互动专区.html">互动专区</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="登录.html">登录</a>
+                    <a href="注册.html">注册</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="section-title">
+                <h2>招聘信息</h2>
+                <p>探索民航行业最新招聘机会，开启您的职业新篇章</p>
+            </div>
+
+            <div class="banner">
+                <h2>寻找理想职业，从这里开始</h2>
+                <p>我们精选了民航行业的优质招聘信息，覆盖国内航司、机场、民航事业单位及海外航空企业，为您提供广阔的职业发展空间。</p>
+                <a href="https://mp.weixin.qq.com/s/Eb34n96jGMig3ynk5RtF_w" class="btn-banner">立即搜索职位</a>
+            </div>
+
+            <div class="job-grid">
+                <!-- 1. 国内航司 - 南方航空 2026公费飞行员 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">2026公费飞行员</h3>
+                        <div class="job-company">中国南方航空</div>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <i>📍</i> 广州/深圳/北京
+                            </div>
+                            <div class="job-meta-item">
+                                <i>📅</i> 2026-01-10
+                            </div>
+                            <div class="job-meta-item">
+                                <i>💰</i> 30K-50K
+                            </div>
+                        </div>
+                        <p class="job-description">
+                            南航2026年度公费飞行员招聘，全日制本科及以上，英语CET-4以上，公司全额出资培训，央企正式编制，提供住房补贴、子女教育福利及终身职业保障。
+                        </p>
+                        <div class="job-tags">
+                            <span class="job-tag">公费飞行</span>
+                            <span class="job-tag">央企直聘</span>
+                            <span class="job-tag">全国基地</span>
+                            <span class="job-tag">六险二金</span>
+                        </div>
+                        <div class="job-apply">
+                            <a href="https://job.csair.com/" class="apply-btn">申请职位</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 国内航司 - 海南航空 2026空中乘务员 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">2026空中乘务员</h3>
+                        <div class="job-company">海南航空</div>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <i>📍</i> 海口/三亚/北京
+                            </div>
+                            <div class="job-meta-item">
+                                <i>📅</i> 2026-01-05
+                            </div>
+                            <div class="job-meta-item">
+                                <i>💰</i> 10K-18K
+                            </div>
+                        </div>
+                        <p class="job-description">
+                            海航2026春季乘务员招聘，应往届可报，形象气质佳，英语口语良好，可飞国际航线，带薪岗前培训，提供员工宿舍、年度体检及带薪年假。
+                        </p>
+                        <div class="job-tags">
+                            <span class="job-tag">乘务员</span>
+                            <span class="job-tag">国际航线</span>
+                            <span class="job-tag">带薪培训</span>
+                            <span class="job-tag">高薪福利</span>
+                        </div>
+                        <div class="job-apply">
+                            <a href="https://hr.hnair.com/" class="apply-btn">申请职位</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 机场集团 - 上海浦东机场 2026机场地勤 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">机场客运服务专员</h3>
+                        <div class="job-company">上海机场集团</div>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <i>📍</i> 上海浦东/虹桥
+                            </div>
+                            <div class="job-meta-item">
+                                <i>📅</i> 2026-01-08
+                            </div>
+                            <div class="job-meta-item">
+                                <i>💰</i> 8K-12K
+                            </div>
+                        </div>
+                        <p class="job-description">
+                            负责旅客值机、登机引导、特殊旅客服务，国企正式岗位，大专及以上可报，做二休二，缴纳五险一金，享受机场员工餐、交通补贴及节日福利。
+                        </p>
+                        <div class="job-tags">
+                            <span class="job-tag">机场地勤</span>
+                            <span class="job-tag">国企直聘</span>
+                            <span class="job-tag">上海机场</span>
+                            <span class="job-tag">稳定双休</span>
+                        </div>
+                        <div class="job-apply">
+                            <a href="https://www.shairport.com/" class="apply-btn">申请职位</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 国家单位 - 民航空管局 2026管制员 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">空中交通管制员</h3>
+                        <div class="job-company">中国民用航空空中交通管理局</div>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <i>📍</i> 全国各大区域管制中心
+                            </div>
+                            <div class="job-meta-item">
+                                <i>📅</i> 2026-01-15
+                            </div>
+                            <div class="job-meta-item">
+                                <i>💰</i> 15K-25K
+                            </div>
+                        </div>
+                        <p class="job-description">
+                            国家事业单位编制，负责航班空中指挥，本科航空相关专业，需通过管制培训考核，享受国家公职待遇、住房补贴、带薪年假及职业年金。
+                        </p>
+                        <div class="job-tags">
+                            <span class="job-tag">空管</span>
+                            <span class="job-tag">事业编制</span>
+                            <span class="job-tag">国家单位</span>
+                            <span class="job-tag">稳定高薪</span>
+                        </div>
+                        <div class="job-apply">
+                            <a href="http://www.atmb.net.cn/" class="apply-btn">申请职位</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. 国外航司 - 阿联酋航空 2026中国籍空乘 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">中国籍空乘</h3>
+                        <div class="job-company">阿联酋航空（外航）</div>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <i>📍</i> 迪拜（基地）
+                            </div>
+                            <div class="job-meta-item">
+                                <i>📅</i> 2026-01-20
+                            </div>
+                            <div class="job-meta-item">
+                                <i>💰</i> 22K-35K
+                            </div>
+                        </div>
+                        <p class="job-description">
+                            全球顶级外航，base迪拜，英语口语流利，全球航线飞行，免费住宿+交通+医疗，42天带薪年假，境外工作签证，世界顶级飞行福利。
+                        </p>
+                        <div class="job-tags">
+                            <span class="job-tag">外航空乘</span>
+                            <span class="job-tag">迪拜基地</span>
+                            <span class="job-tag">高薪</span>
+                            <span class="job-tag">全球飞行</span>
+                        </div>
+                        <div class="job-apply">
+                            <a href="https://www.emirates.com/" class="apply-btn">申请职位</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. 国外航空企业 - 波音 2026维修工程师 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">飞机系统维修工程师</h3>
+                        <div class="job-company">Boeing 波音中国</div>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <i>📍</i> 北京/上海/西安
+                            </div>
+                            <div class="job-meta-item">
+                                <i>📅</i> 2026-01-12
+                            </div>
+                            <div class="job-meta-item">
+                                <i>💰</i> 25K-40K
+                            </div>
+                        </div>
+                        <p class="job-description">
+                            波音中国2026技术岗，负责飞机系统维护与技术支持，机械/电子/航空专业，英语流利，外企正式编制，14薪+年终奖+全球培训机会。
+                        </p>
+                        <div class="job-tags">
+                            <span class="job-tag">波音外企</span>
+                            <span class="job-tag">维修工程师</span>
+                            <span class="job-tag">技术岗</span>
+                            <span class="job-tag">高薪福利</span>
+                        </div>
+                        <div class="job-apply">
+                            <a href="https://www.boeing.com/" class="apply-btn">申请职位</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="pagination-item active">1</a>
+                <a href="#" class="pagination-item">2</a>
+                <a href="#" class="pagination-item">3</a>
+                <a href="#" class="pagination-item">4</a>
+                <a href="#" class="pagination-item">5</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>中国民航大学创新创业训练项目 《航空职业——基于民航产业链的岗位职业规划平台构建》</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 分页功能
+            const paginationItems = document.querySelectorAll('.pagination-item');
+
+            paginationItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    paginationItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
